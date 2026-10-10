@@ -1,0 +1,69 @@
+-- ========================================================================
+-- ATOMIC UNIVERSAL - DRAWER + ANTI LAG LOAD
+-- Size: 520,420 | Dark Solid | No Resize | No Drag
+-- Fitur: Laci (buka/tutup) + Tab muncul 1-1
+-- ========================================================================
+
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+
+local Window = WindUI:CreateWindow({
+    Title = "ATOMIC",
+    Icon = "atom",
+    Author = "ATOMIC UNIVERSAL",
+    Folder = "ATOMIC_UNIVERSAL",
+    Size = UDim2.fromOffset(520, 420),
+    MinSize = Vector2.new(520, 420),
+    MaxSize = Vector2.new(520, 420),
+    Theme = "Dark",
+    Transparent = false,
+    Resizable = false,
+    SideBarWidth = 180,
+    HideSearchBar = false,
+    User = { Enabled = true, Anonymous = false },
+})
+
+-- Lock biar gak bisa digeser
+pcall(function() Window:unlock() end)
+
+-- Notif loading
+WindUI:Notify({ Title = "ATOMIC", Content = "Loading 16 Tabs 1-1 anti lag...", Icon = "atom", Duration = 2 })
+
+-- Fungsi bikin tab laci
+local function CreateDrawerTab(title, icon, desc)
+    local Tab = Window:Tab({ Title = title, Icon = icon })
+    
+    -- Sistem Laci - Opened = false jadi ketutup, bisa dibuka tutup
+    local Sec1 = Tab:Section({ Title = title.." - LACI 1 (Klik untuk buka/tutup)", Opened = false })
+    Sec1:Paragraph({ Title = title, Desc = desc.." - Laci 1" })
+    Sec1:Paragraph({ Title = "ATOMIC UNIVERSAL", Desc = "Isi dari laci 1 - " .. title })
+
+    local Sec2 = Tab:Section({ Title = title.." - LACI 2 (Klik untuk buka/tutup)", Opened = false })
+    Sec2:Paragraph({ Title = title.." - Laci 2", Desc = "Laci kedua untuk "..title })
+    
+    local Sec3 = Tab:Section({ Title = "SETTING " .. title, Opened = false })
+    Sec3:Paragraph({ Title = "Setting", Desc = "Pengaturan tambahan "..title })
+
+    return Tab
+end
+
+-- LOAD 1-1 BIAR GAK LAG
+task.spawn(function()
+    CreateDrawerTab("HOME", "house", "Menu Home") task.wait(0.1)
+    CreateDrawerTab("MAIN", "layout-dashboard", "Menu Main") task.wait(0.1)
+    CreateDrawerTab("PLAYER", "user", "Menu Player") task.wait(0.1)
+    CreateDrawerTab("MOVEMENT", "move", "Menu Movement") task.wait(0.1)
+    CreateDrawerTab("COMBAT", "swords", "Menu Combat") task.wait(0.1)
+    CreateDrawerTab("VISUALS", "eye", "Menu Visuals") task.wait(0.1)
+    CreateDrawerTab("ESP", "scan-eye", "Menu ESP") task.wait(0.1)
+    CreateDrawerTab("AIMBOT", "crosshair", "Menu Aimbot") task.wait(0.1)
+    CreateDrawerTab("TELEPORT", "map-pinned", "Menu Teleport") task.wait(0.1)
+    CreateDrawerTab("WORLD", "globe", "Menu World") task.wait(0.1)
+    CreateDrawerTab("SERVER", "server", "Menu Server") task.wait(0.1)
+    CreateDrawerTab("MISC", "layers", "Menu Misc") task.wait(0.1)
+    CreateDrawerTab("TROLL", "smile", "Menu Troll") task.wait(0.1)
+    CreateDrawerTab("UTILITY", "wrench", "Menu Utility") task.wait(0.1)
+    CreateDrawerTab("SETTINGS", "settings", "Menu Settings") task.wait(0.1)
+    CreateDrawerTab("CREDITS", "info", "ATOMIC UNIVERSAL Credits") 
+    
+    WindUI:Notify({ Title = "ATOMIC", Content = "16 Tabs Loaded - Anti Lag Done!", Icon = "atom", Duration = 3 })
+end)
